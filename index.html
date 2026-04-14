@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agenda de Santaigo</title>
+  <link rel="stylesheet" href="styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+  <div class="app-container">
+
+    <!-- Top Header -->
+    <header class="main-header glass-effect">
+      <div class="profile-section">
+        <img src="src/agenda-dog.jpg" alt="Agenda dog" class="header-img">
+        <h1>Agenda de Santaigo</h1>
+      </div>
+      <div class="header-status">
+        <span class="status-dot"></span> Agenda Online
+      </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="dashboard-area">
+
+      <!-- Calendar Grid -->
+      <section class="calendar-section glass-effect">
+        <div class="section-header">
+          <h2>Actividades de la Semana</h2>
+          <p>Revisa mi disponibilidad antes de reservar</p>
+        </div>
+
+        <div class="calendar-grid">
+          <!-- Timestamps -->
+          <div class="time-col">
+            <div class="time-header">Hora</div>
+            <div class="time-slot">09:00</div>
+            <div class="time-slot">10:00</div>
+            <div class="time-slot">11:00</div>
+            <div class="time-slot">12:00</div>
+            <div class="time-slot">13:00</div>
+            <div class="time-slot">14:00</div>
+            <div class="time-slot">15:00</div>
+            <div class="time-slot">16:00</div>
+            <div class="time-slot">17:00</div>
+          </div>
+
+          <!-- Days -->
+          <div class="day-col" data-day="Lunes">
+            <div class="day-header">Lunes</div>
+            <div class="events-container" id="events-lunes"></div>
+          </div>
+          <div class="day-col" data-day="Martes">
+            <div class="day-header">Martes</div>
+            <div class="events-container" id="events-martes"></div>
+          </div>
+          <div class="day-col" data-day="Miercoles">
+            <div class="day-header">Miércoles</div>
+            <div class="events-container" id="events-miercoles"></div>
+          </div>
+          <div class="day-col" data-day="Jueves">
+            <div class="day-header">Jueves</div>
+            <div class="events-container" id="events-jueves"></div>
+          </div>
+          <div class="day-col" data-day="Viernes">
+            <div class="day-header">Viernes</div>
+            <div class="events-container" id="events-viernes"></div>
+          </div>
+          <div class="day-col" data-day="Sabado">
+            <div class="day-header">Sábado</div>
+            <div class="events-container" id="events-sabado"></div>
+          </div>
+          <div class="day-col" data-day="Domingo">
+            <div class="day-header">Domingo</div>
+            <div class="events-container" id="events-domingo"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Booking Panel -->
+      <aside class="booking-section glass-effect">
+        <div class="section-header">
+          <h2>Reservar Tiempo</h2>
+        </div>
+
+        <!-- Bebe Pensando Banner -->
+        <div class="bebe-banner">
+          <img src="src/bebe-pensando.gif" alt="Bebe pensando">
+          <span>¿Cuándo agendamos?</span>
+        </div>
+
+        <!-- Custom Booking -->
+        <div class="booking-form-card">
+          <h3>Reserva Manual</h3>
+          <form id="booking-form">
+            <div class="form-group">
+              <label for="b-date">Día</label>
+              <select id="b-date" required>
+                <option value="Lunes">Lunes</option>
+                <option value="Martes">Martes</option>
+                <option value="Miercoles">Miércoles</option>
+                <option value="Jueves">Jueves</option>
+                <option value="Viernes">Viernes</option>
+                <option value="Sabado">Sábado</option>
+                <option value="Domingo">Domingo</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="b-time">Hora (HH:MM)</label>
+              <input type="time" id="b-time" required>
+            </div>
+
+            <button type="submit" class="btn-primary">Reservar</button>
+          </form>
+        </div>
+
+        <div class="divider"><span>O</span></div>
+
+        <!-- Quick Booking -->
+        <div class="booking-quick-card">
+          <h3>Reserva para hoy</h3>
+          <p class="quick-desc">¿Necesitas hablar pronto?</p>
+          <div class="quick-buttons">
+            <button class="btn-secondary quick-btn" data-time="15">Dentro de 15 min</button>
+            <button class="btn-secondary quick-btn" data-time="30">Dentro de 30 min</button>
+            <button class="btn-secondary quick-btn" data-time="60">Dentro de 1 h</button>
+          </div>
+        </div>
+      </aside>
+    </main>
+
+  </div>
+
+  <!-- Success Modal -->
+  <div id="success-modal" class="modal-overlay hidden">
+    <div class="modal-content glass-effect">
+      <img src="src/happy-anime.gif" alt="Success" class="modal-gif">
+      <h2>¡Éxito!</h2>
+      <p id="success-message">Tu reserva ha sido confirmada correctamente.</p>
+      <button class="btn-primary btn-close" onclick="closeModal('success-modal')">Aceptar</button>
+    </div>
+  </div>
+
+  <!-- Error Modal -->
+  <div id="error-modal" class="modal-overlay hidden">
+    <div class="modal-content glass-effect">
+      <img src="src/sad-anime.gif" alt="Error" class="modal-gif">
+      <h2>Bloque Ocupado</h2>
+      <p id="error-message">No puedes reservar ahora, en este momento está: {actividad}</p>
+      <button class="btn-primary btn-close" onclick="closeModal('error-modal')">Cerrar</button>
+    </div>
+  </div>
+
+  <!-- Reason Modal -->
+  <div id="reason-modal" class="modal-overlay hidden">
+    <div class="modal-content glass-effect">
+      <h2>Motivo de la reserva</h2>
+      <p>Selecciona por qué quieres agendar:</p>
+      <div class="quick-buttons">
+        <button class="btn-secondary" onclick="selectReason('Jugar')">Jugar</button>
+        <button class="btn-secondary" onclick="selectReason('Discord')">Discord</button>
+        <button class="btn-secondary" onclick="selectReason('Anime')">Anime</button>
+        <button class="btn-secondary" onclick="selectReason('Otros')">Otros</button>
+      </div>
+      <button class="btn-primary btn-close" onclick="closeModal('reason-modal')"
+        style="margin-top: 1rem;">Cancelar</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
